@@ -12,3 +12,6 @@ class UniqueTests(unittest.TestCase):
 
     def test_ignore_case(self):
         self.assertEqual(list(unique(["Red", "RED"], ignore_case=True)), ["Red"])
+
+    def test_blank_lines(self):
+        self.assertEqual(list(unique(["", "a", ""])), ["", "a"])
