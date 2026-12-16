@@ -2,7 +2,11 @@ import sys
 
 
 def unique(lines):
-    return dict.fromkeys(lines)
+    seen = set()
+    for line in lines:
+        if line not in seen:
+            seen.add(line)
+            yield line
 
 
 if __name__ == "__main__":
