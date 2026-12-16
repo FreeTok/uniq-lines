@@ -1,6 +1,6 @@
 import unittest
 
-from uniq import unique
+from uniq import counted, unique
 
 
 class UniqueTests(unittest.TestCase):
@@ -15,3 +15,9 @@ class UniqueTests(unittest.TestCase):
 
     def test_blank_lines(self):
         self.assertEqual(list(unique(["", "a", ""])), ["", "a"])
+
+    def test_count(self):
+        self.assertEqual(list(counted(["b", "a", "b"])), ["2 b", "1 a"])
+
+    def test_count_ignore_case(self):
+        self.assertEqual(list(counted(["Red", "red"], ignore_case=True)), ["2 Red"])
