@@ -23,7 +23,7 @@ def counted(lines, ignore_case=False):
         yield f"{count} {first[key]}"
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Remove duplicate lines.")
     parser.add_argument("-i", "--ignore-case", action="store_true")
     parser.add_argument("-c", "--count", action="store_true")
@@ -32,3 +32,7 @@ if __name__ == "__main__":
     process = counted if args.count else unique
     for line in process(lines, args.ignore_case):
         print(line)
+
+
+if __name__ == "__main__":
+    main()
